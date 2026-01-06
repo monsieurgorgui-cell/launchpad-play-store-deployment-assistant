@@ -123,7 +123,7 @@ export default function AdminDashboard() {
             onPress={() => router.push('/(admin)/payments')}
           >
             <Ionicons name="card" size={30} color="#E74C3C" />
-            <Text style={styles.statNumber}>{stats.total_revenue}\u20ac</Text>
+            <Text style={styles.statNumber}>{stats.total_revenue}€</Text>
             <Text style={styles.statLabel}>Revenus</Text>
           </TouchableOpacity>
         </View>

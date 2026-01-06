@@ -21,7 +21,7 @@ const ADMIN_MENU = [
   { label: 'Paiements', icon: 'card', route: '/(admin)/payments' },
   { label: 'Signalements', icon: 'flag', route: '/(admin)/signalements' },
   { label: 'Promotions', icon: 'megaphone', route: '/(admin)/promotions' },
-  { label: 'Param\u00e8tres', icon: 'settings', route: '/(admin)/settings' },
+  { label: 'Paramètres', icon: 'settings', route: '/(admin)/settings' },
 ];
 
 export default function AdminDashboard() {

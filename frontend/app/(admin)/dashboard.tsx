@@ -68,7 +68,7 @@ export default function AdminDashboard() {
         refreshControl={<RefreshControl refreshing={isLoading} onRefresh={loadStats} />}
       >
         <Text style={styles.welcomeText}>
-          Bonjour, {user?.prenom} ! \ud83d\udc51
+          Bonjour, {user?.prenom} !
         </Text>
 
         {/* Stats Cards */}
@@ -136,7 +136,7 @@ export default function AdminDashboard() {
             onPress={() => router.push('/(admin)/users')}
           >
             <Ionicons name="person-add" size={24} color="#1E3A5F" />
-            <Text style={styles.actionText}>G\u00e9rer utilisateurs</Text>
+            <Text style={styles.actionText}>Gérer utilisateurs</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -144,7 +144,7 @@ export default function AdminDashboard() {
             onPress={() => router.push('/(admin)/settings')}
           >
             <Ionicons name="settings" size={24} color="#1E3A5F" />
-            <Text style={styles.actionText}>Param\u00e8tres</Text>
+            <Text style={styles.actionText}>Paramètres</Text>
           </TouchableOpacity>
 
           <TouchableOpacity

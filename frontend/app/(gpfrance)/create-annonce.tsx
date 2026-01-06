@@ -24,7 +24,7 @@ export default function CreateAnnonceScreen() {
     ville_depart: 'Paris',
     adresse_depart: 'Paris',
     date_arrivee: '',
-    pays_arrivee: 'S\u00e9n\u00e9gal',
+    pays_arrivee: 'Sénégal',
     ville_arrivee: 'Dakar',
     adresse_arrivee: 'Dakar',
   });
@@ -39,14 +39,14 @@ export default function CreateAnnonceScreen() {
   const router = useRouter();
 
   const getArrivalCountries = () => {
-    if (formData.pays_depart === 'S\u00e9n\u00e9gal') {
+    if (formData.pays_depart === 'Sénégal') {
       return COUNTRIES_EUROPE;
     }
-    return ['S\u00e9n\u00e9gal'];
+    return ['Sénégal'];
   };
 
   const handleDepartCountryChange = (country: string) => {
-    const newArrival = country === 'S\u00e9n\u00e9gal' ? 'France' : 'S\u00e9n\u00e9gal';
+    const newArrival = country === 'Sénégal' ? 'France' : 'Sénégal';
     const defaultDepartCity = CITIES[country]?.[0] || '';
     const defaultArrivalCity = CITIES[newArrival]?.[0] || '';
     
@@ -64,11 +64,11 @@ export default function CreateAnnonceScreen() {
 
   const validateForm = () => {
     if (!formData.date_depart) {
-      Alert.alert('Erreur', 'La date de d\u00e9part est obligatoire');
+      Alert.alert('Erreur', 'La date de départ est obligatoire');
       return false;
     }
     if (!formData.date_arrivee) {
-      Alert.alert('Erreur', 'La date d\'arriv\u00e9e est obligatoire');
+      Alert.alert('Erreur', 'La date d\'arrivée est obligatoire');
       return false;
     }
     return true;
@@ -82,8 +82,8 @@ export default function CreateAnnonceScreen() {
       const response = await annoncesAPI.create(formData);
       await refreshUser();
       Alert.alert(
-        'Succ\u00e8s',
-        `Annonce cr\u00e9\u00e9e ! Il vous reste ${response.data.annonces_remaining} annonces.`,
+        'Succès',
+        `Annonce créée ! Il vous reste ${response.data.annonces_remaining} annonces.`,
         [{ text: 'OK', onPress: () => router.back() }]
       );
     } catch (error: any) {
@@ -97,7 +97,7 @@ export default function CreateAnnonceScreen() {
           ]
         );
       } else {
-        Alert.alert('Erreur', error.response?.data?.detail || 'Impossible de cr\u00e9er l\'annonce');
+        Alert.alert('Erreur', error.response?.data?.detail || 'Impossible de créer l\'annonce');
       }
     } finally {
       setIsLoading(false);
@@ -105,9 +105,9 @@ export default function CreateAnnonceScreen() {
   };
 
   const getFlag = (country: string) => {
-    if (country === 'S\u00e9n\u00e9gal') return '\ud83c\uddf8\ud83c\uddf3';
-    if (country === 'France') return '\ud83c\uddeb\ud83c\uddf7';
-    return '\ud83c\udf0d';
+    if (country === 'Sénégal') return '🇸🇳';
+    if (country === 'France') return '🇫🇷';
+    return '🌍';
   };
 
   return (
@@ -121,19 +121,19 @@ export default function CreateAnnonceScreen() {
       </View>
 
       <ScrollView style={styles.form} showsVerticalScrollIndicator={false}>
-        {/* D\u00e9part Section */}
+        {/* Départ Section */}
         <View style={styles.sectionHeader}>
           <Ionicons name="airplane" size={24} color="#1E3A5F" style={{ transform: [{ rotate: '45deg' }] }} />
-          <Text style={styles.sectionTitle}>D\u00e9part</Text>
+          <Text style={styles.sectionTitle}>Départ</Text>
         </View>
 
         <View style={styles.inputContainer}>
-          <Text style={styles.inputLabel}>Prix par KG (\u20ac)</Text>
+          <Text style={styles.inputLabel}>Prix par KG (€)</Text>
           <TouchableOpacity
             style={styles.selectInput}
             onPress={() => setShowPricePicker(!showPricePicker)}
           >
-            <Text style={styles.selectText}>{formData.prix_kg}\u20ac</Text>
+            <Text style={styles.selectText}>{formData.prix_kg}€</Text>
             <Ionicons name="chevron-down" size={20} color="#666" />
           </TouchableOpacity>
           {showPricePicker && (
@@ -148,7 +148,7 @@ export default function CreateAnnonceScreen() {
                   }}
                 >
                   <Text style={[styles.pickerItemText, formData.prix_kg === price && styles.pickerItemSelected]}>
-                    {price}\u20ac
+                    {price}€
                   </Text>
                 </TouchableOpacity>
               ))}
@@ -157,7 +157,7 @@ export default function CreateAnnonceScreen() {
         </View>
 
         <View style={styles.inputContainer}>
-          <Text style={styles.inputLabel}>Date de d\u00e9part *</Text>
+          <Text style={styles.inputLabel}>Date de départ *</Text>
           <TextInput
             style={styles.input}
             placeholder="AAAA-MM-JJ"
@@ -167,7 +167,7 @@ export default function CreateAnnonceScreen() {
         </View>
 
         <View style={styles.inputContainer}>
-          <Text style={styles.inputLabel}>Pays de d\u00e9part</Text>
+          <Text style={styles.inputLabel}>Pays de départ</Text>
           <TouchableOpacity
             style={styles.selectInput}
             onPress={() => setShowDepartCountry(!showDepartCountry)}
@@ -195,7 +195,7 @@ export default function CreateAnnonceScreen() {
         </View>
 
         <View style={styles.inputContainer}>
-          <Text style={styles.inputLabel}>Ville de d\u00e9part</Text>
+          <Text style={styles.inputLabel}>Ville de départ</Text>
           <TouchableOpacity
             style={styles.selectInput}
             onPress={() => setShowDepartCity(!showDepartCity)}
@@ -226,23 +226,23 @@ export default function CreateAnnonceScreen() {
         </View>
 
         <View style={styles.inputContainer}>
-          <Text style={styles.inputLabel}>Adresse de d\u00e9part</Text>
+          <Text style={styles.inputLabel}>Adresse de départ</Text>
           <TextInput
             style={styles.input}
-            placeholder="Adresse compl\u00e8te"
+            placeholder="Adresse complète"
             value={formData.adresse_depart}
             onChangeText={(text) => setFormData({ ...formData, adresse_depart: text })}
           />
         </View>
 
-        {/* Arriv\u00e9e Section */}
+        {/* Arrivée Section */}
         <View style={[styles.sectionHeader, { marginTop: 20 }]}>
           <Ionicons name="airplane" size={24} color="#27AE60" />
-          <Text style={[styles.sectionTitle, { color: '#27AE60' }]}>Arriv\u00e9e</Text>
+          <Text style={[styles.sectionTitle, { color: '#27AE60' }]}>Arrivée</Text>
         </View>
 
         <View style={styles.inputContainer}>
-          <Text style={styles.inputLabel}>Date d'arriv\u00e9e *</Text>
+          <Text style={styles.inputLabel}>Date d'arrivée *</Text>
           <TextInput
             style={styles.input}
             placeholder="AAAA-MM-JJ"
@@ -252,7 +252,7 @@ export default function CreateAnnonceScreen() {
         </View>
 
         <View style={styles.inputContainer}>
-          <Text style={styles.inputLabel}>Pays d'arriv\u00e9e</Text>
+          <Text style={styles.inputLabel}>Pays d'arrivée</Text>
           <TouchableOpacity
             style={styles.selectInput}
             onPress={() => setShowArrivalCountry(!showArrivalCountry)}
@@ -289,7 +289,7 @@ export default function CreateAnnonceScreen() {
         </View>
 
         <View style={styles.inputContainer}>
-          <Text style={styles.inputLabel}>Ville d'arriv\u00e9e</Text>
+          <Text style={styles.inputLabel}>Ville d'arrivée</Text>
           <TouchableOpacity
             style={styles.selectInput}
             onPress={() => setShowArrivalCity(!showArrivalCity)}
@@ -320,10 +320,10 @@ export default function CreateAnnonceScreen() {
         </View>
 
         <View style={styles.inputContainer}>
-          <Text style={styles.inputLabel}>Adresse d'arriv\u00e9e</Text>
+          <Text style={styles.inputLabel}>Adresse d'arrivée</Text>
           <TextInput
             style={styles.input}
-            placeholder="Adresse compl\u00e8te"
+            placeholder="Adresse complète"
             value={formData.adresse_arrivee}
             onChangeText={(text) => setFormData({ ...formData, adresse_arrivee: text })}
           />

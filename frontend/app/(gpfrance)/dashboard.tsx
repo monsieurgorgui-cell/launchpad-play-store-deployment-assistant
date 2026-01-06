@@ -18,7 +18,7 @@ import { annoncesAPI, notificationsAPI, adminAPI } from '../../src/services/api'
 
 const GP_MENU = [
   { label: 'Tableau de bord', icon: 'grid', route: '/(gpfrance)/dashboard' },
-  { label: 'Cr\u00e9er une annonce', icon: 'add-circle', route: '/(gpfrance)/create-annonce' },
+  { label: 'Créer une annonce', icon: 'add-circle', route: '/(gpfrance)/create-annonce' },
   { label: 'Mes annonces', icon: 'list', route: '/(gpfrance)/my-annonces' },
   { label: 'Messages', icon: 'chatbubbles', route: '/(gpfrance)/messages' },
   { label: 'Paiements', icon: 'card', route: '/(gpfrance)/payments' },
@@ -59,7 +59,6 @@ export default function GPDashboard() {
       const notifsRes = await notificationsAPI.getAll();
       setUnreadNotifs(notifsRes.data.notifications.filter((n: any) => !n.is_read).length);
 
-      // Load promos
       try {
         const promosRes = await adminAPI.getPromotions();
         setPromos(promosRes.data.promotions);
@@ -92,7 +91,7 @@ export default function GPDashboard() {
   const handleCreateAnnonce = () => {
     if ((user?.annonces_remaining || 0) <= 0) {
       Alert.alert(
-        'Annonces \u00e9puis\u00e9es',
+        'Annonces épuisées',
         'Vous devez effectuer un paiement pour publier plus d\'annonces.',
         [
           { text: 'Annuler', style: 'cancel' },
@@ -127,7 +126,7 @@ export default function GPDashboard() {
         refreshControl={<RefreshControl refreshing={isLoading} onRefresh={loadData} />}
       >
         <Text style={styles.welcomeText}>
-          Bonjour, {user?.prenom} ! 👋
+          Bonjour, {user?.prenom} !
         </Text>
 
         {/* Stats Cards */}
@@ -149,7 +148,7 @@ export default function GPDashboard() {
           <View style={styles.warningCard}>
             <Ionicons name="warning" size={24} color="#F39C12" />
             <Text style={styles.warningText}>
-              Il vous reste {user?.annonces_remaining} annonces. Pensez \u00e0 recharger !
+              Il vous reste {user?.annonces_remaining} annonces. Pensez à recharger !
             </Text>
           </View>
         )}
@@ -199,7 +198,7 @@ export default function GPDashboard() {
         <View style={styles.disclaimerCard}>
           <Ionicons name="information-circle" size={24} color="#3498DB" />
           <Text style={styles.disclaimerText}>
-            Attention: V\u00e9rifiez bien le contenu des colis avant transport. L'application
+            Attention: Vérifiez bien le contenu des colis avant transport. L'application
             n'est pas responsable des dommages ou pertes. Contact: polytekit@gmail.com
           </Text>
         </View>

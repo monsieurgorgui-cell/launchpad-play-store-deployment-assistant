@@ -9,18 +9,15 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
-  Alert,
   Dimensions,
   ActivityIndicator,
 } from 'react-native';
-import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useAuth } from '../src/context/AuthContext';
-import { LoadingScreen } from '../src/components/LoadingScreen';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-const { width, height } = Dimensions.get('window');
+const { width } = Dimensions.get('window');
 
 export default function LoginScreen() {
   const [email, setEmail] = useState('');
@@ -28,17 +25,10 @@ export default function LoginScreen() {
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [showSplash, setShowSplash] = useState(true);
+  const [errorMessage, setErrorMessage] = useState('');
 
   const { login, user, isLoading: authLoading } = useAuth();
   const router = useRouter();
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowSplash(false);
-    }, 2500);
-    return () => clearTimeout(timer);
-  }, []);
 
   useEffect(() => {
     if (!authLoading && user) {
@@ -66,8 +56,10 @@ export default function LoginScreen() {
   };
 
   const handleLogin = async () => {
+    setErrorMessage('');
+    
     if (!email || !password) {
-      Alert.alert('Erreur', 'Veuillez remplir tous les champs');
+      setErrorMessage('Veuillez remplir tous les champs');
       return;
     }
 
@@ -75,17 +67,19 @@ export default function LoginScreen() {
     try {
       await login(email, password, rememberMe);
     } catch (error: any) {
-      Alert.alert(
-        'Erreur de connexion',
-        error.response?.data?.detail || 'Email ou mot de passe incorrect'
-      );
+      const message = error.response?.data?.detail || 'Email ou mot de passe incorrect';
+      setErrorMessage(message);
     } finally {
       setIsLoading(false);
     }
   };
 
-  if (showSplash || authLoading) {
-    return <LoadingScreen />;
+  if (authLoading) {
+    return (
+      <View style={styles.loadingContainer}>
+        <ActivityIndicator size="large" color="#1E3A5F" />
+      </View>
+    );
   }
 
   return (
@@ -103,30 +97,35 @@ export default function LoginScreen() {
             contentContainerStyle={styles.scrollContent}
             showsVerticalScrollIndicator={false}
           >
-            {/* Logo */}
-            <View style={styles.logoContainer}>
-              <Image
-                source={require('../assets/images/logo.png')}
-                style={styles.logo}
-                contentFit="contain"
-              />
+            {/* App Title */}
+            <View style={styles.titleContainer}>
+              <Text style={styles.appTitle}>GP France-Sénégal</Text>
+              <Text style={styles.tagline}>Envoyez et recevez vos colis</Text>
             </View>
-
-            {/* Tagline */}
-            <Text style={styles.tagline}>Envoyez et recevez vos colis</Text>
 
             {/* Login Form */}
             <View style={styles.formContainer}>
               <Text style={styles.formTitle}>Connexion</Text>
 
+              {/* Error Message */}
+              {errorMessage ? (
+                <View style={styles.errorContainer}>
+                  <Ionicons name="alert-circle" size={20} color="#E74C3C" />
+                  <Text style={styles.errorText}>{errorMessage}</Text>
+                </View>
+              ) : null}
+
               <View style={styles.inputContainer}>
                 <Text style={styles.inputLabel}>Adresse email</Text>
                 <TextInput
-                  style={styles.input}
+                  style={[styles.input, errorMessage && !email ? styles.inputError : null]}
                   placeholder="votre@email.com"
                   placeholderTextColor="#999"
                   value={email}
-                  onChangeText={setEmail}
+                  onChangeText={(text) => {
+                    setEmail(text);
+                    setErrorMessage('');
+                  }}
                   keyboardType="email-address"
                   autoCapitalize="none"
                 />
@@ -134,13 +133,16 @@ export default function LoginScreen() {
 
               <View style={styles.inputContainer}>
                 <Text style={styles.inputLabel}>Mot de passe</Text>
-                <View style={styles.passwordContainer}>
+                <View style={[styles.passwordContainer, errorMessage && !password ? styles.inputError : null]}>
                   <TextInput
                     style={styles.passwordInput}
                     placeholder="********"
                     placeholderTextColor="#999"
                     value={password}
-                    onChangeText={setPassword}
+                    onChangeText={(text) => {
+                      setPassword(text);
+                      setErrorMessage('');
+                    }}
                     secureTextEntry={!showPassword}
                   />
                   <TouchableOpacity
@@ -214,28 +216,35 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
+  loadingContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#FFF',
+  },
   keyboardView: {
     flex: 1,
   },
   scrollContent: {
     flexGrow: 1,
     paddingHorizontal: 20,
-    paddingTop: 20,
+    paddingTop: 40,
     paddingBottom: 30,
+    justifyContent: 'center',
   },
-  logoContainer: {
+  titleContainer: {
     alignItems: 'center',
-    marginBottom: 10,
+    marginBottom: 30,
   },
-  logo: {
-    width: width * 0.4,
-    height: width * 0.4,
+  appTitle: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    color: '#1E3A5F',
+    marginBottom: 8,
   },
   tagline: {
-    textAlign: 'center',
     fontSize: 16,
     color: '#1E3A5F',
-    marginBottom: 20,
     fontWeight: '500',
   },
   formContainer: {
@@ -255,6 +264,20 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginBottom: 20,
   },
+  errorContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#FFEBEE',
+    padding: 12,
+    borderRadius: 10,
+    marginBottom: 15,
+  },
+  errorText: {
+    color: '#E74C3C',
+    marginLeft: 10,
+    fontSize: 14,
+    flex: 1,
+  },
   inputContainer: {
     marginBottom: 15,
   },
@@ -273,6 +296,9 @@ const styles = StyleSheet.create({
     color: '#333',
     borderWidth: 1,
     borderColor: '#E0E0E0',
+  },
+  inputError: {
+    borderColor: '#E74C3C',
   },
   passwordContainer: {
     flexDirection: 'row',

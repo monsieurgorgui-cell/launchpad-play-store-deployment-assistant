@@ -11,8 +11,7 @@ export default function RootLayout() {
         <StatusBar style="dark" />
         <Stack screenOptions={{ headerShown: false }}>
           <Stack.Screen name="index" />
-          <Stack.Screen name="(auth)/login" />
-          <Stack.Screen name="(auth)/register" />
+          <Stack.Screen name="(auth)" />
           <Stack.Screen name="(admin)" />
           <Stack.Screen name="(gpfrance)" />
           <Stack.Screen name="(client)" />

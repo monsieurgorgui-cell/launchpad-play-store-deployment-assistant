@@ -29,7 +29,7 @@ interface Payment {
 
 const GP_MENU = [
   { label: 'Tableau de bord', icon: 'grid', route: '/(gpfrance)/dashboard' },
-  { label: 'Cr\u00e9er une annonce', icon: 'add-circle', route: '/(gpfrance)/create-annonce' },
+  { label: 'Créer une annonce', icon: 'add-circle', route: '/(gpfrance)/create-annonce' },
   { label: 'Mes annonces', icon: 'list', route: '/(gpfrance)/my-annonces' },
   { label: 'Messages', icon: 'chatbubbles', route: '/(gpfrance)/messages' },
   { label: 'Paiements', icon: 'card', route: '/(gpfrance)/payments' },
@@ -70,7 +70,7 @@ export default function PaymentsScreen() {
 
   const handlePayment = async () => {
     if (!selectedMethod) {
-      Alert.alert('Erreur', 'Veuillez s\u00e9lectionner un mode de paiement');
+      Alert.alert('Erreur', 'Veuillez sélectionner un mode de paiement');
       return;
     }
 
@@ -79,14 +79,14 @@ export default function PaymentsScreen() {
       const response = await paymentsAPI.create(selectedMethod);
       await refreshUser();
       Alert.alert(
-        'Paiement r\u00e9ussi (MODE TEST)',
-        `Votre paiement de 10\u20ac a \u00e9t\u00e9 accept\u00e9. Vous avez maintenant ${response.data.annonces_remaining} annonces disponibles.`
+        'Paiement réussi (MODE TEST)',
+        `Votre paiement de 10€ a été accepté. Vous avez maintenant ${response.data.annonces_remaining} annonces disponibles.`
       );
       setShowPayModal(false);
       setSelectedMethod('');
       loadPayments();
     } catch (error: any) {
-      Alert.alert('Erreur', error.response?.data?.detail || 'Paiement \u00e9chou\u00e9');
+      Alert.alert('Erreur', error.response?.data?.detail || 'Paiement échoué');
     } finally {
       setIsProcessing(false);
     }
@@ -112,12 +112,12 @@ export default function PaymentsScreen() {
         <Ionicons name="checkmark-circle" size={24} color="#27AE60" />
       </View>
       <View style={styles.paymentInfo}>
-        <Text style={styles.paymentAmount}>{item.amount}\u20ac</Text>
+        <Text style={styles.paymentAmount}>{item.amount}€</Text>
         <Text style={styles.paymentMethod}>{getMethodName(item.payment_method)}</Text>
         <Text style={styles.paymentDate}>{formatDate(item.created_at)}</Text>
       </View>
       <View style={styles.paymentStatus}>
-        <Text style={styles.statusSuccess}>Compl\u00e9t\u00e9</Text>
+        <Text style={styles.statusSuccess}>Complété</Text>
       </View>
     </View>
   );
@@ -139,7 +139,7 @@ export default function PaymentsScreen() {
           onPress={() => setShowPayModal(true)}
         >
           <Ionicons name="add-circle" size={20} color="#FFF" />
-          <Text style={styles.rechargeText}>Recharger (10\u20ac = 17 annonces)</Text>
+          <Text style={styles.rechargeText}>Recharger (10€ = 17 annonces)</Text>
         </TouchableOpacity>
       </View>
 
@@ -174,7 +174,7 @@ export default function PaymentsScreen() {
 
             <View style={styles.testBadge}>
               <Ionicons name="flask" size={18} color="#F39C12" />
-              <Text style={styles.testBadgeText}>MODE TEST - Paiement simul\u00e9</Text>
+              <Text style={styles.testBadgeText}>MODE TEST - Paiement simulé</Text>
             </View>
 
             <Text style={styles.modalSubtitle}>Choisissez un mode de paiement</Text>
@@ -199,10 +199,10 @@ export default function PaymentsScreen() {
             ))}
 
             <View style={styles.priceInfo}>
-              <Text style={styles.priceLabel}>Montant \u00e0 payer:</Text>
-              <Text style={styles.priceValue}>10\u20ac</Text>
+              <Text style={styles.priceLabel}>Montant à payer:</Text>
+              <Text style={styles.priceValue}>10€</Text>
             </View>
-            <Text style={styles.priceNote}>Vous obtiendrez 17 annonces suppl\u00e9mentaires</Text>
+            <Text style={styles.priceNote}>Vous obtiendrez 17 annonces supplémentaires</Text>
 
             <TouchableOpacity
               style={[styles.payButton, !selectedMethod && styles.payButtonDisabled]}
@@ -212,7 +212,7 @@ export default function PaymentsScreen() {
               {isProcessing ? (
                 <ActivityIndicator color="#FFF" />
               ) : (
-                <Text style={styles.payButtonText}>Payer 10\u20ac</Text>
+                <Text style={styles.payButtonText}>Payer 10€</Text>
               )}
             </TouchableOpacity>
           </View>

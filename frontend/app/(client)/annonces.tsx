@@ -141,7 +141,7 @@ export default function AnnoncesScreen() {
   const handleShare = async (annonce: Annonce) => {
     try {
       await Share.share({
-        message: `GP France-Sénégal: ${annonce.pays_depart} \u2192 ${annonce.pays_arrivee}\nDépart: ${annonce.date_depart}\nPrix: ${annonce.prix_kg}\u20ac/kg\nContact: ${annonce.user_prenom} ${annonce.user_nom} - ${annonce.user_telephone}`,
+        message: `GP France-Sénégal: ${annonce.pays_depart} → ${annonce.pays_arrivee}\nDépart: ${annonce.date_depart}\nPrix: ${annonce.prix_kg}€/kg\nContact: ${annonce.user_prenom} ${annonce.user_nom} - ${annonce.user_telephone}`,
       });
     } catch (error) {
       console.log('Error sharing:', error);
@@ -168,24 +168,24 @@ export default function AnnoncesScreen() {
   };
 
   const getFlag = (country: string) => {
-    if (country === 'Sénégal') return '\ud83c\uddf8\ud83c\uddf3';
-    if (country === 'France') return '\ud83c\uddeb\ud83c\uddf7';
-    if (country === 'Belgique') return '\ud83c\udde7\ud83c\uddea';
-    if (country === 'Allemagne') return '\ud83c\udde9\ud83c\uddea';
-    if (country === 'Espagne') return '\ud83c\uddea\ud83c\uddf8';
-    if (country === 'Italie') return '\ud83c\uddee\ud83c\uddf9';
-    if (country === 'Royaume-Uni') return '\ud83c\uddec\ud83c\udde7';
-    if (country === 'Pays-Bas') return '\ud83c\uddf3\ud83c\uddf1';
-    if (country === 'Suisse') return '\ud83c\udde8\ud83c\udded';
-    if (country === 'Portugal') return '\ud83c\uddf5\ud83c\uddf9';
-    return '\ud83c\udf0d';
+    if (country === 'Sénégal') return '🇸🇳';
+    if (country === 'France') return '🇫🇷';
+    if (country === 'Belgique') return '🇧🇪';
+    if (country === 'Allemagne') return '🇩🇪';
+    if (country === 'Espagne') return '🇪🇸';
+    if (country === 'Italie') return '🇮🇹';
+    if (country === 'Royaume-Uni') return '🇬🇧';
+    if (country === 'Pays-Bas') return '🇳🇱';
+    if (country === 'Suisse') return '🇨🇭';
+    if (country === 'Portugal') return '🇵🇹';
+    return '🌍';
   };
 
   const renderAnnonce = ({ item, index }: { item: Annonce; index: number }) => (
     <View style={[styles.annonceCard, { backgroundColor: CARD_COLORS[index % CARD_COLORS.length] }]}>
       <View style={styles.annonceHeader}>
         <View style={styles.priceTag}>
-          <Text style={styles.priceText}>{item.prix_kg}\u20ac/kg</Text>
+          <Text style={styles.priceText}>{item.prix_kg}€/kg</Text>
         </View>
         <TouchableOpacity onPress={() => toggleFavorite(item.user_id)}>
           <Ionicons
@@ -329,7 +329,7 @@ export default function AnnoncesScreen() {
                 ))}
               </ScrollView>
 
-              <Text style={styles.filterLabel}>Date de départ (\u00e0 partir de)</Text>
+              <Text style={styles.filterLabel}>Date de départ (à partir de)</Text>
               <TextInput
                 style={styles.filterInput}
                 placeholder="AAAA-MM-JJ"

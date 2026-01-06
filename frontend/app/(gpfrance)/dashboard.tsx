@@ -127,7 +127,7 @@ export default function GPDashboard() {
         refreshControl={<RefreshControl refreshing={isLoading} onRefresh={loadData} />}
       >
         <Text style={styles.welcomeText}>
-          Bonjour, {user?.prenom} ! \ud83d\udc4b
+          Bonjour, {user?.prenom} ! 👋
         </Text>
 
         {/* Stats Cards */}
